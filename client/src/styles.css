@@ -1,0 +1,16 @@
+:root { font-family: system-ui, sans-serif; color: #1c2430; background: #f5f7fa; }
+main { max-width: 760px; margin: auto; padding: 24px 16px; }
+nav, form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+input, select, button { font: inherit; padding: 8px 12px; border: 1px solid #c3ccd8; border-radius: 6px; background: #fff; color: inherit; }
+form input, form select { flex: 1 1 200px; }
+button { cursor: pointer; }
+button.active, form button:not([type]) { background: #1f4e8c; color: #fff; }
+.search { width: 100%; box-sizing: border-box; }
+[role=alert] { color: #a11d1d; }
+ul { list-style: none; padding: 0; }
+li { display: flex; gap: 8px; align-items: center; background: #fff; padding: 12px; margin-bottom: 8px; border-left: 4px solid #1f4e8c; }
+li div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+small { display: block; color: #586476; }
+li.Interview { border-color: #b7791f; }
+li.Offer { border-color: #24794a; }
+li.Rejected { border-color: #a11d1d; }
