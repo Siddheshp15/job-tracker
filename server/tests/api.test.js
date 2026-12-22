@@ -25,6 +25,11 @@ test('rejects unknown status', async () => {
   const res = await post(JSON.stringify({ company: 'A', role: 'B', status: 'Maybe' }));
   assert.equal(res.status, 400);
 });
+test('rejects company names longer than 80 characters', async () => {
+  const res = await post(JSON.stringify({ company: 'A'.repeat(81), role: 'B' }));
+  assert.equal(res.status, 400);
+  assert.match((await res.json()).error, /company.*longer/i);
+});
 test('rejects bad JSON', async () => {
   assert.equal((await post('{oops')).status, 400);
 });

@@ -12,6 +12,7 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(true);
+  const [sortOrder, setSortOrder] = useState('newest');
 
   // Every server action goes through here: loading state, errors, then refresh
   async function run(action) {
@@ -53,11 +54,17 @@ export default function App() {
     run(() => api.remove(item._id));
   }
 
-  const shown = items.filter(
-    (i) =>
-      (filter === 'All' || i.status === filter) &&
-      `${i.company} ${i.role}`.toLowerCase().includes(search.toLowerCase())
-  );
+  const shown = items
+    .filter(
+      (i) =>
+        (filter === 'All' || i.status === filter) &&
+        `${i.company} ${i.role}`.toLowerCase().includes(search.toLowerCase())
+    )
+    .sort((a, b) =>
+      sortOrder === 'newest'
+        ? new Date(b.appliedOn) - new Date(a.appliedOn)
+        : new Date(a.appliedOn) - new Date(b.appliedOn)
+    );
   const count = (s) => (s === 'All' ? items.length : items.filter((i) => i.status === s).length);
 
   return (
@@ -89,6 +96,10 @@ export default function App() {
 
       {busy && <p>Loading…</p>}
       {!busy && shown.length === 0 && <p>No applications to show.</p>}
+      <select aria-label="Sort applications by date" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
       <ul>
         {shown.map((i) => (
           <li key={i._id} className={i.status}>

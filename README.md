@@ -29,7 +29,9 @@ Needs Node 20+ and MongoDB (local or Atlas).
 Open http://localhost:5173. For Atlas, put your connection string in `server/.env`.
 
 ## Screenshots
-TODO
+![Application list](screenshots/app.png)
+
+![Editing an application](screenshots/edit.png)
 
 ## Testing
 `cd server && npm test` runs automated API tests for validation and error cases (no database needed).
