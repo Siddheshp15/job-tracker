@@ -47,4 +47,24 @@ Manual workflows (mark after running):
 No login (single user), no pagination, filtering happens in the browser, database workflows are tested manually.
 
 ## AI tools used
-TODO: Code0, 3–5 activities (what I asked, how it helped, what I verified, outcome).
+## Code0 usage
+The initial code was generated with another AI assistant (Claude). I then used Code0 for:
+
+1. Request flow
+   - Asked: how a POST request goes from App.jsx to MongoDB.
+   - Help: traced it file by file. Its first answer read an unrelated repository,
+     so I switched to this one and asked again.
+   - Verified: checked the cited files.
+   - Outcome: confirmed the flow through the client, route, model and database.
+
+2. Validation test
+   - Asked: a test rejecting company names over 80 characters.
+   - Help: added the test to server/tests/api.test.js.
+   - Verified: ran npm test.
+   - Outcome: all tests passed.
+
+3. Sorting
+   - Asked: a newest/oldest sort dropdown.
+   - Help: updated client/src/App.jsx.
+   - Verified: tried both options with applications on different dates.
+   - Outcome: the list sorts correctly.
